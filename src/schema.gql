@@ -1,0 +1,234 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Account {
+  _id: ID!
+  businessName: String!
+  concreteSpecialty: String!
+  createdAt: DateTime!
+  email: String!
+  updatedAt: DateTime!
+}
+
+enum AccountStatus {
+  CONNECTED
+  REVOKED
+}
+
+enum AspectRatio {
+  R1_1
+  R9_16
+  R16_9
+}
+
+type AuthResponse {
+  account: Account!
+  token: String!
+}
+
+type CheckoutSession {
+  sessionId: String!
+  url: String!
+}
+
+input ConnectSocialInput {
+  accessToken: String!
+  platform: Platform!
+  refreshToken: String
+  username: String
+}
+
+input CreateStampJobInput {
+  afterImageUrl: String
+  beforeImageUrl: String
+  description: String
+  jobType: JobType!
+  location: String
+  projectStyle: ProjectStyle!
+  stampPattern: StampPattern!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+input GenerateVideoInput {
+  afterImageUrl: String!
+  aspectRatio: AspectRatio!
+  beforeImageUrl: String!
+  narrationScript: String
+  stampJobId: String
+  style: VideoStyle!
+}
+
+enum JobType {
+  INSTALL
+  REPAIR
+  REPLACE
+  RESURFACE
+  SEAL
+  STAMP
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+type Mutation {
+  billingPortalUrl: String!
+  cancelSubscription: String!
+  connectSocial(input: ConnectSocialInput!): SocialAccount!
+  createCheckoutSession(tier: PlanTier!): CheckoutSession!
+  createStampJob(input: CreateStampJobInput!): StampJob!
+  generateVideo(input: GenerateVideoInput!): Video!
+  login(input: LoginInput!): AuthResponse!
+  postVideo(platform: Platform!, videoId: ID!): PostVideoResponse!
+  register(input: RegisterInput!): AuthResponse!
+  stripeWebhook: Boolean!
+}
+
+type Plan {
+  apiAccess: Boolean!
+  autoPosting: Boolean!
+  features: [String!]!
+  monthlyVideoQuota: Float!
+  name: String!
+  priceMonthly: Float!
+  seats: Float!
+  tier: PlanTier!
+}
+
+enum PlanTier {
+  PRO
+  STARTER
+  TEAM
+}
+
+enum Platform {
+  INSTAGRAM
+  TIKTOK
+  YOUTUBE
+}
+
+type PostVideoResponse {
+  postUrl: String!
+  success: Boolean!
+}
+
+enum ProjectStyle {
+  COMMERCIAL
+  COURTYARD
+  DRIVEWAY
+  ENTRYWAY
+  PATIO
+  POOL_DECK
+  WALKWAY
+}
+
+type Query {
+  me: Account!
+  myQuota: QuotaStatus!
+  mySocialAccounts: [SocialAccount!]!
+  myStampJobs: [StampJob!]!
+  mySubscription: Subscription!
+  myVideos: [Video!]!
+  plans: [Plan!]!
+  stampJob(id: ID!): StampJob
+  video(id: ID!): Video
+}
+
+type QuotaStatus {
+  allowed: Boolean!
+  limit: Float!
+  tier: PlanTier!
+  used: Float!
+}
+
+input RegisterInput {
+  businessName: String!
+  concreteSpecialty: String!
+  email: String!
+  password: String!
+}
+
+type SocialAccount {
+  _id: ID!
+  accessToken: String
+  accountId: String!
+  createdAt: DateTime!
+  platform: Platform!
+  refreshToken: String
+  status: AccountStatus!
+  updatedAt: DateTime!
+  username: String
+}
+
+type StampJob {
+  _id: ID!
+  accountId: String!
+  afterImageUrl: String
+  beforeImageUrl: String
+  createdAt: DateTime!
+  description: String
+  jobType: JobType!
+  location: String
+  projectStyle: ProjectStyle!
+  stampPattern: StampPattern!
+  updatedAt: DateTime!
+}
+
+enum StampPattern {
+  ASHLAR
+  BRICK
+  FISH_SCALE
+  FLAGSTONE
+  PAVER
+  SLAB
+  STONE
+  WOOD_GRAIN
+}
+
+type Subscription {
+  _id: ID!
+  accountId: String!
+  active: Boolean!
+  currentPeriodEnd: DateTime!
+  status: String!
+  stripeCustomerId: String!
+  stripeSubscriptionId: String!
+  tier: PlanTier!
+  videosUsedThisPeriod: Float!
+}
+
+type Video {
+  _id: ID!
+  accountId: String!
+  aspectRatio: AspectRatio!
+  createdAt: DateTime!
+  errorMessage: String
+  narrationUrl: String
+  outputUrl: String
+  stampJobId: String
+  status: VideoStatus!
+  style: VideoStyle!
+  updatedAt: DateTime!
+}
+
+enum VideoStatus {
+  COMPLETED
+  FAILED
+  GENERATING
+  PENDING
+}
+
+enum VideoStyle {
+  BEFORE_AFTER
+  COLOR_SEAL
+  DRONE_TRANSFORM
+  FULL_PROJECT_REVEAL
+  PATIO_REVEAL
+  STAMP_DETAIL
+}

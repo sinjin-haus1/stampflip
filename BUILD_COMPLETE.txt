@@ -1,0 +1,8 @@
+StampFlip Build Complete
+
+Backend: ~/Documents/git/stampflip/
+Frontend: ~/Documents/git/stampflip/frontend/
+Stack: NestJS + MongoDB + GraphQL + FFmpeg + TTS + Cloudinary | Next.js + Material UI
+Repo: https://github.com/sinjin-haus1/stampflip
+Trello: https://trello.com/b/69aa1c4df9b150d87b4f6982/autowork (DOING)
+Verified: tsc --noEmit PASS | Jest 19/19 PASS | verify.e2e.ts ALL_CHECKS_PASSED | next build (9 routes) PASS
