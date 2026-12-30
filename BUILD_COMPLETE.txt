@@ -4,5 +4,5 @@ Backend: ~/Documents/git/stampflip/
 Frontend: ~/Documents/git/stampflip/frontend/
 Stack: NestJS + MongoDB + GraphQL + FFmpeg + TTS + Cloudinary | Next.js + Material UI
 Repo: https://github.com/sinjin-haus1/stampflip
-Trello: https://trello.com/b/69aa1c4df9b150d87b4f6982/autowork (DOING)
-Verified: tsc --noEmit PASS | Jest 19/19 PASS | verify.e2e.ts ALL_CHECKS_PASSED | next build (9 routes) PASS
+Trello: https://trello.com/c/5wDmFlyT/68-stampflip-ai-before-after-video-generator-for-stamped-concrete-contractors (DOING, 6/7 checklist items complete)
+Verified: tsc --noEmit PASS | Jest 19/19 PASS | GraphQL e2e harness ALL_CHECKS_PASSED | next build (9 routes) PASS
